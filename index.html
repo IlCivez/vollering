@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Qual è la Vollering migliore?</title>
+<style>
+  :root{--bg:#0d1630;--card:#16224a;--ink:#f3f5fb;--muted:#a9b3d1;--blu:#2f6bff;--rosso:#e63946}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.4}
+  header{text-align:center;padding:2.2rem 1rem 1rem}
+  h1{margin:0;font-size:clamp(1.6rem,5vw,2.4rem);letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:.5rem 0 0}
+  .tricolore{height:5px;width:90px;margin:1rem auto 0;border-radius:3px;background:linear-gradient(90deg,var(--blu) 0 33%,#fff 33% 66%,var(--rosso) 66%)}
+  main{max-width:1150px;margin:0 auto;padding:1rem}
+  .grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+  .cella{position:relative}
+  .card{width:100%;background:var(--card);border:3px solid transparent;border-radius:16px;overflow:hidden;cursor:pointer;padding:0;color:inherit;font:inherit;text-align:left;transition:transform .15s,border-color .15s}
+  .card:hover{transform:translateY(-3px)}
+  .card:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .card[aria-pressed="true"]{border-color:var(--blu);box-shadow:0 0 0 4px rgba(47,107,255,.3)}
+  .card img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#8c8c8c}
+  .card .lab{display:flex;justify-content:space-between;align-items:center;padding:.6rem .8rem;font-weight:600}
+  .check{width:26px;height:26px;border-radius:50%;border:2px solid var(--muted);display:grid;place-items:center;font-size:.9rem}
+  .card[aria-pressed="true"] .check{background:var(--blu);border-color:var(--blu)}
+  .card[aria-pressed="true"] .check::after{content:"✓"}
+  .zoom{position:absolute;top:.5rem;right:.5rem;background:rgba(0,0,0,.55);color:#fff;border:0;border-radius:8px;padding:.3rem .55rem;cursor:pointer;font-size:.85rem}
+  .bar-wrap{position:sticky;bottom:0;padding:1rem;background:linear-gradient(transparent,var(--bg) 35%);text-align:center}
+  .vota{background:var(--rosso);color:#fff;border:0;border-radius:999px;padding:.9rem 2.2rem;font-size:1.1rem;font-weight:700;cursor:pointer}
+  .vota:disabled{background:#3a4570;color:#8b95b8;cursor:not-allowed}
+  .msg{color:var(--muted);margin:.6rem 0 0;min-height:1.2em}
+  #risultati{display:none;max-width:640px;margin:0 auto;padding:1rem}
+  #risultati h2{text-align:center}
+  .riga{display:grid;grid-template-columns:64px 1fr;gap:.8rem;align-items:center;margin:.8rem 0}
+  .riga img{width:64px;height:85px;object-fit:cover;border-radius:10px;background:#8c8c8c}
+  .riga.tua img{outline:3px solid var(--blu)}
+  .nome{display:flex;justify-content:space-between;font-weight:600;margin-bottom:.3rem}
+  .barra{height:14px;background:#24305c;border-radius:7px;overflow:hidden}
+  .barra span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blu),#6f9bff);transition:width .8s ease}
+  .riga.prima .barra span{background:linear-gradient(90deg,var(--rosso),#ff7b84)}
+  .tot{text-align:center;color:var(--muted)}
+  dialog{border:0;padding:0;background:transparent;max-width:95vw}
+  dialog::backdrop{background:rgba(0,0,0,.85)}
+  dialog img{max-height:90vh;max-width:95vw;border-radius:12px;display:block;background:#8c8c8c}
+  @media (prefers-reduced-motion:reduce){.card,.barra span{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Qual è la Vollering migliore?</h1>
+  <p class="sub">Tocca la tua preferita e conferma. Un voto a testa.</p>
+  <div class="tricolore" aria-hidden="true"></div>
+</header>
+
+<main id="voto">
+  <div class="grid" id="grid"></div>
+</main>
+<div class="bar-wrap" id="barra">
+  <button class="vota" id="vota" disabled>Scegli una foto</button>
+  <p class="msg" id="msg" role="status"></p>
+</div>
+
+<section id="risultati" aria-live="polite">
+  <h2>Risultati</h2>
+  <div id="righe"></div>
+  <p class="tot" id="tot"></p>
+</section>
+
+<dialog id="zoomDlg"><img id="zoomImg" alt=""></dialog>
+
+<script>
+const API = "https://abacus.jasoncameron.dev";
+const NS = "vollering-pk7q2m";
+const FOTO = [
+  { id: "foto1", nome: "Foto 1 · Cartone" },
+  { id: "foto2", nome: "Foto 2 · Anime" },
+  { id: "foto3", nome: "Foto 3 · Acquerello" },
+  { id: "foto4", nome: "Foto 4 · Animazione" },
+  { id: "foto5", nome: "Foto 5 · Chibi" },
+];
+const KEY = "vollering-voto";
+let scelta = null;
+
+const grid = document.getElementById("grid");
+const btn = document.getElementById("vota");
+const msg = document.getElementById("msg");
+
+FOTO.forEach(f => {
+  const wrap = document.createElement("div");
+  wrap.className = "cella";
+  wrap.innerHTML = `
+    <button class="card" aria-pressed="false" data-id="${f.id}">
+      <img src="img/${f.id}.webp" alt="${f.nome}" loading="lazy" width="750" height="1000">
+      <span class="lab">${f.nome}<span class="check" aria-hidden="true"></span></span>
+    </button>
+    <button class="zoom" aria-label="Ingrandisci ${f.nome}">🔍</button>`;
+  wrap.querySelector(".card").addEventListener("click", () => scegli(f.id));
+  wrap.querySelector(".zoom").addEventListener("click", () => zoom(f));
+  grid.appendChild(wrap);
+});
+
+function scegli(id) {
+  scelta = id;
+  document.querySelectorAll(".card").forEach(c => c.setAttribute("aria-pressed", c.dataset.id === id));
+  btn.disabled = false;
+  btn.textContent = "Vota " + FOTO.find(f => f.id === id).nome.split(" · ")[0];
+}
+
+const dlg = document.getElementById("zoomDlg");
+function zoom(f) {
+  const im = document.getElementById("zoomImg");
+  im.src = `img/${f.id}.webp`; im.alt = f.nome;
+  dlg.showModal();
+}
+dlg.addEventListener("click", () => dlg.close());
+
+btn.addEventListener("click", async () => {
+  if (!scelta || localStorage.getItem(KEY)) return;
+  btn.disabled = true; btn.textContent = "Invio…"; msg.textContent = "";
+  try {
+    const r = await fetch(`${API}/hit/${NS}/${scelta}`);
+    if (!r.ok) throw new Error(r.status);
+    localStorage.setItem(KEY, scelta);
+    mostraRisultati();
+  } catch (e) {
+    btn.disabled = false; btn.textContent = "Riprova";
+    msg.textContent = "Il voto non è partito, riprova tra un attimo.";
+  }
+});
+
+async function mostraRisultati() {
+  document.getElementById("voto").style.display = "none";
+  document.getElementById("barra").style.display = "none";
+  const sez = document.getElementById("risultati");
+  sez.style.display = "block";
+  const mio = localStorage.getItem(KEY);
+  const valori = await Promise.all(FOTO.map(f =>
+    fetch(`${API}/get/${NS}/${f.id}`).then(r => r.ok ? r.json() : { value: 0 })
+      .then(j => j.value || 0).catch(() => 0)));
+  const tot = valori.reduce((a, b) => a + b, 0);
+  const max = Math.max(...valori);
+  const ordine = FOTO.map((f, i) => ({ ...f, v: valori[i] })).sort((a, b) => b.v - a.v);
+  const righe = document.getElementById("righe");
+  righe.innerHTML = ordine.map(f => {
+    const pct = tot ? Math.round(f.v / tot * 100) : 0;
+    const cls = ["riga", f.id === mio ? "tua" : "", f.v === max && max > 0 ? "prima" : ""].join(" ");
+    return `<div class="${cls}">
+      <img src="img/${f.id}.webp" alt="">
+      <div><div class="nome"><span>${f.nome}${f.id === mio ? " · il tuo voto" : ""}</span><span>${f.v} (${pct}%)</span></div>
+      <div class="barra"><span data-w="${pct}"></span></div></div></div>`;
+  }).join("");
+  requestAnimationFrame(() => requestAnimationFrame(() =>
+    righe.querySelectorAll(".barra span").forEach(s => s.style.width = s.dataset.w + "%")));
+  document.getElementById("tot").textContent = `${tot} ${tot === 1 ? "voto" : "voti"} in totale`;
+}
+
+if (localStorage.getItem(KEY)) mostraRisultati();
+</script>
+</body>
+</html>
