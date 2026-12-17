@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Qual è la Vollering migliore?</title>
 <style>
-  :root{--bg:#0d1630;--card:#16224a;--ink:#f3f5fb;--muted:#a9b3d1;--blu:#2f6bff;--rosso:#e63946}
+  :root{--bg:#0d1630;--card:#16224a;--ink:#f3f5fb;--muted:#a9b3d1;--blu:#2f6bff;--rosso:#e63946;--oro:#ffc83d}
   *{box-sizing:border-box}
   body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.4}
   header{text-align:center;padding:2.2rem 1rem 1rem}
@@ -15,41 +15,44 @@
   .tricolore{height:5px;width:90px;margin:1rem auto 0;border-radius:3px;background:linear-gradient(90deg,var(--blu) 0 33%,#fff 33% 66%,var(--rosso) 66%)}
   main{max-width:1150px;margin:0 auto;padding:1rem}
   .grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
-  .cella{position:relative}
-  .card{width:100%;background:var(--card);border:3px solid transparent;border-radius:16px;overflow:hidden;cursor:pointer;padding:0;color:inherit;font:inherit;text-align:left;transition:transform .15s,border-color .15s}
-  .card:hover{transform:translateY(-3px)}
-  .card:focus-visible{outline:3px solid #fff;outline-offset:2px}
-  .card[aria-pressed="true"]{border-color:var(--blu);box-shadow:0 0 0 4px rgba(47,107,255,.3)}
-  .card img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:#8c8c8c}
-  .card .lab{display:flex;justify-content:space-between;align-items:center;padding:.6rem .8rem;font-weight:600}
-  .check{width:26px;height:26px;border-radius:50%;border:2px solid var(--muted);display:grid;place-items:center;font-size:.9rem}
-  .card[aria-pressed="true"] .check{background:var(--blu);border-color:var(--blu)}
-  .card[aria-pressed="true"] .check::after{content:"✓"}
+  .card{position:relative;background:var(--card);border:3px solid transparent;border-radius:16px;overflow:hidden;transition:border-color .15s}
+  .card.fatta{border-color:var(--blu)}
+  .card img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:#8c8c8c;cursor:zoom-in}
+  .lab{padding:.6rem .8rem .2rem;font-weight:600}
+  .stelle{display:flex;gap:.25rem;padding:.2rem .6rem .8rem;border:0;margin:0}
+  .stelle legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .stelle button{flex:1;min-width:0;aspect-ratio:1;max-height:44px;border:0;border-radius:10px;background:#24305c;color:var(--muted);font-size:1.25rem;cursor:pointer;display:grid;place-items:center;padding:0;transition:background .1s,color .1s,transform .1s}
+  .stelle button:hover{transform:scale(1.08)}
+  .stelle button.on{background:#3a3214;color:var(--oro)}
+  .stelle button:focus-visible{outline:3px solid #fff;outline-offset:1px}
   .zoom{position:absolute;top:.5rem;right:.5rem;background:rgba(0,0,0,.55);color:#fff;border:0;border-radius:8px;padding:.3rem .55rem;cursor:pointer;font-size:.85rem}
   .bar-wrap{position:sticky;bottom:0;padding:1rem;background:linear-gradient(transparent,var(--bg) 35%);text-align:center}
   .vota{background:var(--rosso);color:#fff;border:0;border-radius:999px;padding:.9rem 2.2rem;font-size:1.1rem;font-weight:700;cursor:pointer}
   .vota:disabled{background:#3a4570;color:#8b95b8;cursor:not-allowed}
   .msg{color:var(--muted);margin:.6rem 0 0;min-height:1.2em}
   #risultati{display:none;max-width:640px;margin:0 auto;padding:1rem}
-  #risultati h2{text-align:center}
-  .riga{display:grid;grid-template-columns:64px 1fr;gap:.8rem;align-items:center;margin:.8rem 0}
+  #risultati h2{text-align:center;margin-bottom:.2rem}
+  .nota{text-align:center;color:var(--muted);margin:0 0 1rem}
+  .riga{display:grid;grid-template-columns:64px 1fr;gap:.8rem;align-items:center;margin:.9rem 0}
   .riga img{width:64px;height:85px;object-fit:cover;border-radius:10px;background:#8c8c8c}
-  .riga.tua img{outline:3px solid var(--blu)}
-  .nome{display:flex;justify-content:space-between;font-weight:600;margin-bottom:.3rem}
+  .riga.prima img{outline:3px solid var(--oro)}
+  .nome{display:flex;justify-content:space-between;gap:.5rem;font-weight:600;margin-bottom:.3rem}
+  .media{font-variant-numeric:tabular-nums;white-space:nowrap}
   .barra{height:14px;background:#24305c;border-radius:7px;overflow:hidden}
   .barra span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blu),#6f9bff);transition:width .8s ease}
-  .riga.prima .barra span{background:linear-gradient(90deg,var(--rosso),#ff7b84)}
+  .riga.prima .barra span{background:linear-gradient(90deg,#d99a00,var(--oro))}
+  .det{color:var(--muted);font-size:.85rem;margin-top:.25rem}
   .tot{text-align:center;color:var(--muted)}
   dialog{border:0;padding:0;background:transparent;max-width:95vw}
   dialog::backdrop{background:rgba(0,0,0,.85)}
   dialog img{max-height:90vh;max-width:95vw;border-radius:12px;display:block;background:#8c8c8c}
-  @media (prefers-reduced-motion:reduce){.card,.barra span{transition:none}}
+  @media (prefers-reduced-motion:reduce){.stelle button,.barra span{transition:none}}
 </style>
 </head>
 <body>
 <header>
   <h1>Qual è la Vollering migliore?</h1>
-  <p class="sub">Tocca la tua preferita e conferma. Un voto a testa.</p>
+  <p class="sub">Dai un voto da 1 a 5 stelle a ogni foto, poi invia. Un voto a testa.</p>
   <div class="tricolore" aria-hidden="true"></div>
 </header>
 
@@ -57,12 +60,13 @@
   <div class="grid" id="grid"></div>
 </main>
 <div class="bar-wrap" id="barra">
-  <button class="vota" id="vota" disabled>Scegli una foto</button>
+  <button class="vota" id="vota" disabled>Vota tutte e 5 le foto</button>
   <p class="msg" id="msg" role="status"></p>
 </div>
 
 <section id="risultati" aria-live="polite">
-  <h2>Risultati</h2>
+  <h2>Classifica</h2>
+  <p class="nota">Media dei voti da 1 a 5</p>
   <div id="righe"></div>
   <p class="tot" id="tot"></p>
 </section>
@@ -79,32 +83,46 @@ const FOTO = [
   { id: "foto4", nome: "Foto 4 · Animazione" },
   { id: "foto5", nome: "Foto 5 · Chibi" },
 ];
-const KEY = "vollering-voto";
-let scelta = null;
+const KEY = "vollering-voti-v2";      // voti completati
+const INVIATI = "vollering-inviati-v2"; // voti già registrati (se l'invio si interrompe a metà)
+const voti = {};
 
 const grid = document.getElementById("grid");
 const btn = document.getElementById("vota");
 const msg = document.getElementById("msg");
 
 FOTO.forEach(f => {
-  const wrap = document.createElement("div");
-  wrap.className = "cella";
-  wrap.innerHTML = `
-    <button class="card" aria-pressed="false" data-id="${f.id}">
-      <img src="img/${f.id}.webp" alt="${f.nome}" loading="lazy" width="750" height="1000">
-      <span class="lab">${f.nome}<span class="check" aria-hidden="true"></span></span>
-    </button>
-    <button class="zoom" aria-label="Ingrandisci ${f.nome}">🔍</button>`;
-  wrap.querySelector(".card").addEventListener("click", () => scegli(f.id));
-  wrap.querySelector(".zoom").addEventListener("click", () => zoom(f));
-  grid.appendChild(wrap);
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = `
+    <img src="img/${f.id}.webp" alt="${f.nome}" loading="lazy" width="750" height="1000">
+    <button class="zoom" aria-label="Ingrandisci ${f.nome}">🔍</button>
+    <div class="lab">${f.nome}</div>
+    <fieldset class="stelle"><legend>Voto per ${f.nome}</legend>
+      ${[1,2,3,4,5].map(n => `<button type="button" data-n="${n}" aria-label="${n} su 5" aria-pressed="false">★</button>`).join("")}
+    </fieldset>`;
+  card.querySelector("img").addEventListener("click", () => zoom(f));
+  card.querySelector(".zoom").addEventListener("click", () => zoom(f));
+  const stelle = card.querySelectorAll(".stelle button");
+  const accendi = n => stelle.forEach(s => s.classList.toggle("on", +s.dataset.n <= n));
+  stelle.forEach(s => {
+    s.addEventListener("click", () => {
+      voti[f.id] = +s.dataset.n;
+      stelle.forEach(x => x.setAttribute("aria-pressed", x === s));
+      accendi(voti[f.id]);
+      card.classList.add("fatta");
+      aggiorna();
+    });
+    s.addEventListener("mouseenter", () => accendi(+s.dataset.n));
+    s.addEventListener("mouseleave", () => accendi(voti[f.id] || 0));
+  });
+  grid.appendChild(card);
 });
 
-function scegli(id) {
-  scelta = id;
-  document.querySelectorAll(".card").forEach(c => c.setAttribute("aria-pressed", c.dataset.id === id));
-  btn.disabled = false;
-  btn.textContent = "Vota " + FOTO.find(f => f.id === id).nome.split(" · ")[0];
+function aggiorna() {
+  const mancano = FOTO.length - Object.keys(voti).length;
+  btn.disabled = mancano > 0;
+  btn.textContent = mancano > 0 ? `Mancano ${mancano} ${mancano === 1 ? "foto" : "foto"} da votare` : "Invia i voti";
 }
 
 const dlg = document.getElementById("zoomDlg");
@@ -116,43 +134,64 @@ function zoom(f) {
 dlg.addEventListener("click", () => dlg.close());
 
 btn.addEventListener("click", async () => {
-  if (!scelta || localStorage.getItem(KEY)) return;
+  if (localStorage.getItem(KEY)) return;
   btn.disabled = true; btn.textContent = "Invio…"; msg.textContent = "";
+  const inviati = JSON.parse(localStorage.getItem(INVIATI) || "{}");
   try {
-    const r = await fetch(`${API}/hit/${NS}/${scelta}`);
-    if (!r.ok) throw new Error(r.status);
-    localStorage.setItem(KEY, scelta);
+    for (const f of FOTO) {
+      if (inviati[f.id]) continue;
+      const r = await fetch(`${API}/hit/${NS}/${f.id}-${voti[f.id]}`);
+      if (!r.ok) throw new Error(r.status);
+      inviati[f.id] = voti[f.id];
+      localStorage.setItem(INVIATI, JSON.stringify(inviati));
+    }
+    localStorage.setItem(KEY, JSON.stringify(inviati));
     mostraRisultati();
   } catch (e) {
     btn.disabled = false; btn.textContent = "Riprova";
-    msg.textContent = "Il voto non è partito, riprova tra un attimo.";
+    msg.textContent = "L'invio si è interrotto, riprova tra un attimo.";
   }
 });
+
+async function leggi(key) {
+  try {
+    const r = await fetch(`${API}/get/${NS}/${key}`);
+    if (!r.ok) return 0;
+    return (await r.json()).value || 0;
+  } catch { return 0; }
+}
 
 async function mostraRisultati() {
   document.getElementById("voto").style.display = "none";
   document.getElementById("barra").style.display = "none";
-  const sez = document.getElementById("risultati");
-  sez.style.display = "block";
-  const mio = localStorage.getItem(KEY);
-  const valori = await Promise.all(FOTO.map(f =>
-    fetch(`${API}/get/${NS}/${f.id}`).then(r => r.ok ? r.json() : { value: 0 })
-      .then(j => j.value || 0).catch(() => 0)));
-  const tot = valori.reduce((a, b) => a + b, 0);
-  const max = Math.max(...valori);
-  const ordine = FOTO.map((f, i) => ({ ...f, v: valori[i] })).sort((a, b) => b.v - a.v);
+  document.getElementById("risultati").style.display = "block";
+  document.getElementById("tot").textContent = "Carico i risultati…";
+  const miei = JSON.parse(localStorage.getItem(KEY) || "{}");
+
+  const dati = await Promise.all(FOTO.map(async f => {
+    const conteggi = await Promise.all([1,2,3,4,5].map(n => leggi(`${f.id}-${n}`)));
+    const n = conteggi.reduce((a, b) => a + b, 0);
+    const somma = conteggi.reduce((a, c, i) => a + c * (i + 1), 0);
+    return { ...f, n, media: n ? somma / n : 0 };
+  }));
+  dati.sort((a, b) => b.media - a.media || b.n - a.n);
+  const best = dati[0].media;
+  const fmt = x => x.toLocaleString("it-IT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
   const righe = document.getElementById("righe");
-  righe.innerHTML = ordine.map(f => {
-    const pct = tot ? Math.round(f.v / tot * 100) : 0;
-    const cls = ["riga", f.id === mio ? "tua" : "", f.v === max && max > 0 ? "prima" : ""].join(" ");
-    return `<div class="${cls}">
+  righe.innerHTML = dati.map((f, i) => `
+    <div class="riga${f.media === best && best > 0 ? " prima" : ""}">
       <img src="img/${f.id}.webp" alt="">
-      <div><div class="nome"><span>${f.nome}${f.id === mio ? " · il tuo voto" : ""}</span><span>${f.v} (${pct}%)</span></div>
-      <div class="barra"><span data-w="${pct}"></span></div></div></div>`;
-  }).join("");
+      <div>
+        <div class="nome"><span>${i + 1}. ${f.nome}</span><span class="media">★ ${fmt(f.media)}</span></div>
+        <div class="barra"><span data-w="${f.media / 5 * 100}"></span></div>
+        <div class="det">${f.n} ${f.n === 1 ? "voto" : "voti"}${miei[f.id] ? ` · il tuo: ${miei[f.id]}` : ""}</div>
+      </div>
+    </div>`).join("");
   requestAnimationFrame(() => requestAnimationFrame(() =>
     righe.querySelectorAll(".barra span").forEach(s => s.style.width = s.dataset.w + "%")));
-  document.getElementById("tot").textContent = `${tot} ${tot === 1 ? "voto" : "voti"} in totale`;
+  const persone = Math.max(...dati.map(d => d.n));
+  document.getElementById("tot").textContent = `${persone} ${persone === 1 ? "persona ha" : "persone hanno"} votato`;
 }
 
 if (localStorage.getItem(KEY)) mostraRisultati();
